@@ -1,0 +1,23 @@
+package ExceptionHandling;
+class InvalidAgeException extends RuntimeException{
+	InvalidAgeException(String message){
+		super(message);
+	}
+}
+public class RuntimeExceptionEX {
+	static void checkAge(int age){
+		if(age<18) {
+			throw new InvalidAgeException("Not eligible");
+}
+		System.out.println("Eligible");
+}
+	public static void main(String[] args) {
+		try {
+			checkAge(15);
+		}
+		catch(InvalidAgeException e) {
+			System.out.println(e.toString());
+			System.out.println(e.getMessage());
+		}
+	}
+}
